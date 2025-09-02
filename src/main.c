@@ -826,16 +826,19 @@ static void usage(bool err)
 "Usage: tofi [options]\n"
 "\n"
 "Basic options:\n"
-"  -h, --help                           Print this message and exit.\n"
-"  -c, --config <path>                  Specify a config file.\n"
-"      --prompt-text <string>           Prompt text.\n"
-"      --width <px|%>                   Width of the window.\n"
-"      --height <px|%>                  Height of the window.\n"
-"      --output <name>                  Name of output to display window on.\n"
-"      --anchor <position>              Location on screen to anchor window.\n"
-"      --horizontal <true|false>        List results horizontally.\n"
+"  -h, --help                                     Print this message and exit.\n"
+"  -c, --config <path>                            Specify a config file.\n"
+"      --prompt-text <string>                     Prompt text.\n"
+"      --width <px|%>                             Width of the window.\n"
+"      --height <px|%>                            Height of the window.\n"
+"      --output <name>                            Name of output to display window on.\n"
+"      --anchor <position>                        Location on screen to anchor window.\n"
+"      --layout <horizontal|vertical|grid>        What form to list results in.\n"
+"      --num-results <int>                        How many results to draw (for horizontal/vertical layouts).\n"
+"      --rows <int>                               How many rows to draw (for grid layout).\n"
+"      --columns <int>                            How many columns to draw (for grid layout).\n"
 "\n"
-"All options listed in \"man 5 tofi\" are also accpted in the form \"--key=value\".\n"
+"All options listed in \"man 5 tofi\" are also accepted in the form \"--key=value\".\n"
 	);
 }
 
@@ -852,6 +855,9 @@ const struct option long_options[] = {
 	{"font-size", required_argument, NULL, 0},
 	{"font-features", required_argument, NULL, 0},
 	{"font-variations", required_argument, NULL, 0},
+	{"layout", required_argument, NULL, 0},
+	{"rows", required_argument, NULL, 0},
+	{"cols", required_argument, NULL, 0},
 	{"num-results", required_argument, NULL, 0},
 	{"selection-color", required_argument, NULL, 0},
 	{"selection-match-color", required_argument, NULL, 0},
@@ -906,7 +912,6 @@ const struct option long_options[] = {
 	{"padding-left", required_argument, NULL, 0},
 	{"padding-right", required_argument, NULL, 0},
 	{"clip-to-padding", required_argument, NULL, 0},
-	{"horizontal", required_argument, NULL, 0},
 	{"hide-cursor", required_argument, NULL, 0},
 	{"history", required_argument, NULL, 0},
 	{"history-file", required_argument, NULL, 0},

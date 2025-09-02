@@ -24,6 +24,20 @@ enum tofi_mode {
 	TOFI_MODE_DRUN
 };
 
+enum layouts {
+	LAYOUT_HORIZONTAL,
+	LAYOUT_VERTICAL,
+	LAYOUT_GRID
+};
+
+struct result_layout {
+	enum layouts s_layout;
+	union {
+		struct { uint32_t cols, rows; }; // if s_layout == LAYOUT_GRID 
+		uint32_t num_results; // if s_layout == LAYOUT_HORIZONTAL || s_layout == LAYOUT_VERTICAL
+	};
+};
+
 enum cursor_style {
 	CURSOR_STYLE_BAR,
 	CURSOR_STYLE_BLOCK,
@@ -97,11 +111,10 @@ struct entry {
 
 	/* Options */
 	enum tofi_mode mode;
-	bool horizontal;
+	struct result_layout layout;
 	bool hide_input;
 	char hidden_character_utf8[6];
 	uint8_t hidden_character_utf8_length;
-	uint32_t num_results;
 	uint32_t num_results_drawn;
 	uint32_t last_num_results_drawn;
 	int32_t result_spacing;

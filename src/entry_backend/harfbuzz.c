@@ -446,12 +446,15 @@ static bool size_overflows(struct entry *entry, uint32_t width, uint32_t height)
 	cairo_t *cr = entry->cairo[entry->index].cr;
 	cairo_matrix_t mat;
 	cairo_get_matrix(cr, &mat);
-	if (entry->horizontal) {
+	if (entry->layout == "horizontal") {
 		if (mat.x0 + width > entry->clip_x + entry->clip_width) {
 			return true;
 		}
-	} else {
+	} else if (entry->layout == "vertical") {
 		if (mat.y0 + height > entry->clip_y + entry->clip_height) {
+			return true;
+		}
+		else if ((mat.x0 + width > entry->clip_x + entry->clip_width) || (mat.y0 + height > entry->clip_y + entry->clip_height)) {
 			return true;
 		}
 	}
@@ -723,28 +726,37 @@ void entry_backend_harfbuzz_update(struct entry *entry)
 	}
 	extents.x_advance = MAX(extents.x_advance, entry->input_width);
 
-	uint32_t num_results;
-	if (entry->num_results == 0) {
-		num_results = entry->results.count;
+	if (entry->layout != "grid") {
+		uint32_t num_results;
+		if (entry->num_results == 0) {
+			num_results = entry->results.count;
+		} else {
+			num_results = MIN(entry->num_results, entry->results.count);
+		}
 	} else {
-		num_results = MIN(entry->num_results, entry->results.count);
+		if (entry->)
 	}
 	/* Render our results */
 	size_t i;
 	for (i = 0; i < num_results; i++) {
-		if (entry->horizontal) {
+		if (entry->layout == "horizontal") {
 			cairo_translate(cr, extents.x_advance + entry->result_spacing, 0);
-		} else {
+		} else if (entry->layout == "vertical") {
 			cairo_translate(cr, 0, entry->harfbuzz.line_spacing / 64.0 + entry->result_spacing);
+		} else if (entry->layout == "grid") {
+			cairo_translate(cr, )
 		}
-		if (entry->num_results == 0) {
+		if (entry->layout == "grid") && (entry->rows * entry->cols == 0) {
 			if (size_overflows(entry, 0, 0)) {
 				break;
 			}
-		} else if (i >= entry->num_results) {
+		} else if (entry->layout != "grid") && (entry->num_results == 0) {
+			if (size_overflows(entry, 0, 0)) {
+				break;
+			}
+		} else if (entry->layout != "grid") && (i >= entry->num_results) {
 			break;
 		}
-
 
 		size_t index = i + entry->first_result;
 		/*

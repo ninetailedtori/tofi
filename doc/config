@@ -150,17 +150,26 @@
 	# Placeholder input text.
 	placeholder-text = ""
 
-	# Maximum number of results to display.
-	# If 0, tofi will draw as many results as it can fit in the window.
-	num-results = 0
-
 	# Spacing between results in pixels. Can be negative.
 	result-spacing = 0
 
-	# List results horizontally.
-	horizontal = false
+	# How to list layouts (horizontal|vertical|grid).
+	layout = "horizontal"
 
-	# Minimum width of input in horizontal mode.
+	# Maximum number of results to display.
+	# If 0, tofi will draw as many results as it can fit in the window.
+	# This value is ignored in grid mode, set rows and cols instead.
+	#
+	# num-results = 0
+
+	# Number of rows/cols to display.
+	# If 0, tofi will assume cols as 2, and draw as many
+	# rows of results as it can fit in the window.
+	#
+	# rows = 30;
+	# cols = 2;
+
+	# Minimum width of input in horizontal and grid mode.
 	min-input-width = 0
 
 #
